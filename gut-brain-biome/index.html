@@ -1,0 +1,216 @@
+<!DOCTYPE HTML>
+<html lang="en">
+	<head>
+		<title>Gut Brain Biome: a research hub anyone can read | Rainbow Data Labs</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="How Rainbow Data Labs built Gut Brain Biome, a free hub of plain-language summaries of gut microbiome research, with an interactive look at its data." />
+		<meta property="og:title" content="Gut Brain Biome: a research hub anyone can read | Rainbow Data Labs" />
+		<meta property="og:description" content="How Rainbow Data Labs built Gut Brain Biome, a free hub of plain-language summaries of gut microbiome research, with an interactive look at its data." />
+		<meta property="og:type" content="article" />
+		<meta property="og:url" content="https://rainbowdatalabs.com/gut-brain-biome/" />
+		<link rel="canonical" href="https://rainbowdatalabs.com/gut-brain-biome/" />
+		<link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
+		<link rel="stylesheet" href="../assets/css/main.css" />
+		<link rel="stylesheet" href="../assets/css/work.css" />
+	</head>
+	<body class="case">
+
+		<nav class="case-wrap case-nav" aria-label="Main">
+			<a href="../">Rainbow Data Labs</a>
+			<span><a href="../#work">Work</a><a href="../#fourth">Contact</a></span>
+		</nav>
+
+		<main>
+			<div class="case-wrap case-hero">
+				<h1>Gut microbiome research, in language anyone can read</h1>
+				<p>Gut Brain Biome is a free public research hub we designed, built and maintain. It turns dense papers on microbiome treatments into short, checked summaries that people can search and filter.</p>
+				<div class="case-links">
+					<a class="case-link" href="https://gutbrainbiome.com">Visit gutbrainbiome.com</a>
+				</div>
+			</div>
+
+			<div class="case-sheet">
+				<div class="case-wrap">
+
+					<div class="case-part">
+						<h2>See what the hub covers, and where it's thin</h2>
+						<p>Each number counts the studies in the hub that cover a treatment and a condition together. Pick one to read what those studies concluded.</p>
+						<div class="case-demo">
+							<table class="grid-table" id="grid"></table>
+							<p class="studies-head" id="studies-head" role="status"></p>
+							<ul class="studies" id="studies"></ul>
+							<noscript><p>This grid needs JavaScript. The full list is on <a href="https://gutbrainbiome.com/research/">the Research page</a>.</p></noscript>
+						</div>
+						<p class="case-note" style="margin-top:1em"><span id="grid-source">Real data from the hub.</span> The grid shows a selection of the treatments and conditions it covers. One study can appear in several squares, and a few papers have more than one entry. A high count means more has been written, not that a treatment works. A zero means the hub has nothing yet, not that no research exists. This is not medical advice.</p>
+					</div>
+
+					<div class="case-part">
+						<h2>The problem</h2>
+						<p>Research on the gut-brain connection is scattered across journals and written for specialists. Someone weighing a treatment has to work out what was tested, on whom, and how far to trust it.</p>
+						<p>The hub began with one family's experience, which they share on its <a href="https://gutbrainbiome.com/story/">Our Story</a> page. It pairs that account with the published evidence and keeps the two clearly apart.</p>
+					</div>
+
+					<div class="case-part">
+						<h2>How a paper becomes an entry</h2>
+						<p>AI does the first read. A person decides what gets published.</p>
+						<ol class="case-steps">
+							<li><div><h3>Extract</h3><p>An AI model reads one paper at a time against a fixed set of rules. It may only report what the paper states, and it leaves a field blank rather than guess.</p></div></li>
+							<li><div><h3>Show the evidence</h3><p>Each draft comes with word-for-word quotes to check it against, plus a list of anything uncertain.</p></div></li>
+							<li><div><h3>Review</h3><p>New rows start as drafts, which stay off the site. We check the finding and conclusion against the quotes before publishing.</p></div></li>
+							<li><div><h3>Sync</h3><p>An hourly job copies the spreadsheet to the site. If a column is renamed or two rows share an ID, it stops and the site keeps its last good data.</p></div></li>
+						</ol>
+					</div>
+
+					<div class="case-part">
+						<h2>What a finished entry looks like</h2>
+						<p>A 2017 trial in JAMA, as it appears in the hub.</p>
+						<dl class="case-row">
+							<dt>Study</dt><dd><a href="https://doi.org/10.1001/jama.2017.17077" style="color:var(--work-sky)">Effect of Oral Capsule&ndash; vs Colonoscopy-Delivered Fecal Microbiota Transplantation on Recurrent <i>Clostridium difficile</i> Infection</a></dd>
+							<dt>Design</dt><dd>Randomized controlled trial, 105 participants</dd>
+							<dt>Finding</dt><dd>Benefit</dd>
+							<dt>Conclusion</dt><dd>A single transplant prevented a recurrence over 12 weeks in 96% of adults given capsules and 96% of those given it by colonoscopy.</dd>
+							<dt>Limits</dt><dd>No placebo group, patients knew which route they had, severe cases were excluded, and one author reported company grants.</dd>
+						</dl>
+					</div>
+
+					<div class="case-part">
+						<h2>Built to be cheap to run and easy to update</h2>
+						<div class="case-pair">
+							<div><h3>A spreadsheet as the editor</h3><p>Studies live in a Google Sheet with dropdowns for the fixed choices. Adding one takes no code.</p></div>
+							<div><h3>No servers to look after</h3><p>GitHub Pages builds and hosts the site with Jekyll. The contact form writes to a Google Sheet.</p></div>
+							<div><h3>Works without JavaScript</h3><p>The full study list is in the page itself. Search, filters and counts are added on top.</p></div>
+							<div><h3>Nothing hidden</h3><p>The code, data and extraction prompt are public <a href="https://github.com/ryanmburns93/gut-microbiome-treatment-research-hub">on GitHub</a>.</p></div>
+						</div>
+					</div>
+
+				</div>
+			</div>
+
+			<div class="case-end"><div class="case-wrap">
+				<h2>Have research or documents people struggle to use?</h2>
+				<p><a class="case-link" href="../#fourth">Get in touch</a></p>
+			</div></div>
+		</main>
+
+		<div id="footer">
+			<div class="copyright">
+				<ul class="menu">
+					<li>&copy; Rainbow Data Labs LLC 2026. All rights reserved.</li><li>Fort Collins, CO</li>
+				</ul>
+			</div>
+		</div>
+
+		<script src="studies.js"></script>
+		<script>
+		(function () {
+			var rows = [['fmt', 'Fecal transplant (FMT)'], ['probiotics', 'Probiotics'], ['mediterranean-diet', 'Mediterranean diet'], ['prebiotics', 'Prebiotics'], ['dietary-fiber', 'Dietary fiber'], ['whole-diet-interventions', 'Whole-diet changes']];
+			var cols = [['depression', 'Depression'], ['bipolar-disorder', 'Bipolar disorder'], ['rcdi', 'Recurrent C. diff'], ['ibs', 'IBS'], ['type-2-diabetes', 'Type 2 diabetes'], ['ulcerative-colitis', 'Ulcerative colitis']];
+			var findings = { benefit: 'Finding: benefit', mixed: 'Finding: mixed', 'no-effect': 'Finding: no effect', harm: 'Finding: harm' };
+			var LIVE = 'https://raw.githubusercontent.com/ryanmburns93/gut-microbiome-treatment-research-hub/main/_data/studies.csv';
+			var studies = [];
+			var grid = document.getElementById('grid'), list = document.getElementById('studies'), head = document.getElementById('studies-head');
+
+			function el(tag, text, cls) {
+				var e = document.createElement(tag);
+				if (text) e.textContent = text;
+				if (cls) e.className = cls;
+				return e;
+			}
+			function match(t, c) {
+				return studies.filter(function (s) { return s.treatments.indexOf(t) > -1 && s.conditions.indexOf(c) > -1; })
+					.sort(function (a, b) { return b.year - a.year; });
+			}
+			function show(button, row, col, found) {
+				grid.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b === button); });
+				head.textContent = row[1] + ' and ' + col[1].replace(/^(Depression|Bipolar|Recurrent|Type|Ulcerative)/, function (w) { return w.toLowerCase(); }) + ': ' + found.length + (found.length === 1 ? ' study' : ' studies');
+				list.textContent = '';
+				found.forEach(function (s) {
+					var li = el('li'), d = el('details'), sum = el('summary', s.title);
+					sum.appendChild(el('small', [s.authors, s.year, s.type === 'Other' ? '' : s.type, findings[s.finding]].filter(Boolean).join(', ')));
+					d.appendChild(sum);
+					d.appendChild(el('p', s.conclusion));
+					if (/^https:/.test(s.url)) {
+						var p = el('p'), a = el('a', 'Read the study');
+						a.href = s.url; p.appendChild(a); d.appendChild(p);
+					}
+					li.appendChild(d); list.appendChild(li);
+				});
+			}
+
+			// Reads CSV text, including quoted cells with commas and line breaks.
+			function parseCSV(text) {
+				var rows = [[]], cell = '', quoted = false;
+				for (var i = 0; i < text.length; i++) {
+					var ch = text[i];
+					if (quoted) {
+						if (ch !== '"') cell += ch;
+						else if (text[i + 1] === '"') { cell += '"'; i++; }
+						else quoted = false;
+					} else if (ch === '"') quoted = true;
+					else if (ch === ',') { rows[rows.length - 1].push(cell); cell = ''; }
+					else if (ch === '\n') { rows[rows.length - 1].push(cell); cell = ''; rows.push([]); }
+					else if (ch !== '\r') cell += ch;
+				}
+				if (cell || rows[rows.length - 1].length) rows[rows.length - 1].push(cell);
+				return rows.filter(function (row) { return row.length > 1; });
+			}
+			function ids(value) { return value.split(';').map(function (x) { return x.trim(); }).filter(Boolean); }
+			function fromCSV(text) {
+				var rows = parseCSV(text.replace(/^\uFEFF/, '')), names = rows.shift();
+				['title', 'authors', 'year', 'url', 'study_type', 'treatments', 'conditions', 'finding', 'conclusion', 'status'].forEach(function (n) {
+					if (names.indexOf(n) < 0) throw new Error('Missing column: ' + n);
+				});
+				var found = rows.map(function (row) {
+					var o = {};
+					names.forEach(function (n, i) { o[n] = row[i] || ''; });
+					o.type = o.study_type; o.treatments = ids(o.treatments); o.conditions = ids(o.conditions);
+					return o;
+				}).filter(function (o) { return o.status === 'published'; });
+				if (!found.length) throw new Error('No published studies');
+				return found;
+			}
+
+			function draw() {
+			var thead = el('thead'), tr = el('tr');
+			tr.appendChild(el('th', 'Treatment'));
+			cols.forEach(function (c) { var th = el('th'); th.scope = 'col'; th.appendChild(el('span', c[1])); tr.appendChild(th); });
+			thead.appendChild(tr); grid.appendChild(thead);
+			var body = el('tbody'), max = 0, first;
+			rows.forEach(function (r) { cols.forEach(function (c) { max = Math.max(max, match(r[0], c[0]).length); }); });
+			rows.forEach(function (r) {
+				var line = el('tr'), th = el('th', r[1]); th.scope = 'row'; line.appendChild(th);
+				cols.forEach(function (c) {
+					var td = el('td'), found = match(r[0], c[0]);
+					if (found.length) {
+						var b = el('button', String(found.length));
+						b.type = 'button';
+						b.style.setProperty('--fill', 0.18 + 0.52 * found.length / max);
+						b.setAttribute('aria-label', r[1] + ', ' + c[1] + ': ' + found.length + (found.length === 1 ? ' study' : ' studies'));
+						b.addEventListener('click', function () { show(b, r, c, found); });
+						if (r[0] === 'fmt' && c[0] === 'bipolar-disorder') first = b;
+						td.appendChild(b);
+					} else td.appendChild(el('span', '0', 'none'));
+					line.appendChild(td);
+				});
+				body.appendChild(line);
+			});
+			grid.appendChild(body);
+			if (first) first.click();
+			}
+
+			// Use the hub's current data. If it can't be read within four
+			// seconds, or its columns have changed, use the saved copy.
+			head.textContent = 'Loading the latest studies\u2026';
+			var source = document.getElementById('grid-source');
+			var stop = window.AbortController ? new AbortController() : null;
+			var timer = setTimeout(function () { if (stop) stop.abort(); }, 4000);
+			fetch(LIVE, stop ? { signal: stop.signal } : {})
+				.then(function (res) { if (!res.ok) throw new Error(res.status); return res.text(); })
+				.then(function (text) { studies = fromCSV(text); source.textContent = 'Live data from the hub, which grows as new papers are reviewed.'; })
+				.catch(function () { studies = window.STUDIES; source.textContent = 'Real data from the hub, from a copy saved on November 4, 2026.'; })
+				.then(function () { clearTimeout(timer); draw(); });
+		})();
+		</script>
+	</body>
+</html>

@@ -16,6 +16,9 @@ Changes pushed to the default branch go live on GitHub Pages at the custom domai
 
 - `index.html` — the single-page site. All copy, section content, and the contact form live directly in this file.
 - `rainbow-generator/index.html` — a standalone interactive toy (canvas-based particle "rainbow burst" effect) linked from the main site. Self-contained: its own inline `<style>` and `<script>`, no shared assets.
+- `gut-brain-biome/index.html`, `caption-commons/index.html` — case study pages, linked from the project cards in the `#work` section of `index.html`. Each has its own inline demo script.
+- `gut-brain-biome/studies.js` — a saved copy of the Gut Brain Biome study data, used only if the live data can't be read. The study grid fetches `_data/studies.csv` from the `main` branch of `ryanmburns93/gut-microbiome-treatment-research-hub`. If that file moves or its columns are renamed, the grid falls back to this copy, so update the address in `gut-brain-biome/index.html`. Don't write study counts into page copy: the hub grows on its own schedule.
+- `assets/css/work.css` — hand-written styles for the project cards and case study pages, loaded after `main.css`.
 - `assets/css/main.css` — the compiled stylesheet actually loaded by `index.html`. **This is hand/generator-produced output, not hand-authored.**
 - `assets/sass/main.scss` and `assets/sass/libs/` — the SCSS source for `main.css`, from the original HTML5 UP "Tessellate" template. There is no Sass build step configured in this repo — if you edit the `.scss`, you must compile it yourself (e.g. `sass assets/sass/main.scss assets/css/main.css`) and verify the compiled `main.css` matches, or edit `main.css` directly for small changes.
 - `assets/js/main.js` / `util.js` — template behavior (nav, scrolly effects, breakpoints). `breakpoints.min.js`, `browser.min.js`, `jquery.min.js`, `jquery.scrolly.min.js` are vendored, unmodified third-party libs.
@@ -27,5 +30,5 @@ The contact form in `index.html` (`#contactForm`) is handled entirely client-sid
 
 ## Editing conventions
 
-- The site is a single long `index.html` with named `<section>` blocks (`#header`, `#first`, `#second`, `#third`, `#fourth`, `#footer`) navigated via in-page anchor links and `scrolly` smooth-scroll behavior (`assets/js/jquery.scrolly.min.js`). Preserve this section/anchor structure when adding content.
+- The site is a single long `index.html` with named `<section>` blocks (`#header`, `#first`, `#work`, `#second`, `#third`, `#fourth`, `#footer`) navigated via in-page anchor links and `scrolly` smooth-scroll behavior (`assets/js/jquery.scrolly.min.js`). Preserve this section/anchor structure when adding content.
 - A large commented-out "Basic Elements" block in `index.html` is leftover template reference markup (paragraph/table/list/form examples from HTML5 UP), not active content — leave it commented unless deliberately restoring/removing it.
