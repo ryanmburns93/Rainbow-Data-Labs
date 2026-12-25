@@ -63,11 +63,19 @@
 .work-card .work-card-status { color: var(--work-soft); font-size: 0.9em; }
 .work-card .work-card-go { margin: auto 0 0; }
 
-.work-dots { display: grid; grid-template-columns: repeat(10, 1fr); gap: 0.55em; width: min(100%, 21em); }
-.work-dots i { aspect-ratio: 1; border-radius: 50%; background: #7d6a9b; }
-.work-dots i.benefit { background: var(--work-green); }
-.work-dots i.mixed { background: var(--work-yellow); }
-.work-dots-key { width: min(100%, 21em); margin: 1em 0 0 !important; font-size: 0.85em; line-height: 1.5; color: var(--work-text); }
+.work-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.4em; width: min(100%, 23em); }
+.work-grid i { aspect-ratio: 1.35; border-radius: 0.25em; border: 1px dashed var(--work-line); }
+.work-grid .s1, .work-grid .s2, .work-grid .s3, .work-grid .s4 { border: 0; background: rgba(0, 157, 214, 0.3); }
+.work-grid .s2 { background: rgba(0, 157, 214, 0.5); }
+.work-grid .s3 { background: rgba(0, 157, 214, 0.72); }
+.work-grid .s4 { background: rgba(0, 157, 214, 0.95); }
+.work-grid .on { box-shadow: 0 0 0 3px var(--work-yellow); }
+.work-grid-key { width: min(100%, 23em); margin: 1em 0 0 !important; font-size: 0.85em; line-height: 1.5; color: var(--work-text); }
+
+/* Screenshots on the home page */
+
+.main .image img { height: auto; }
+.main .image:after { display: none; }
 
 .work-caption { width: min(100%, 24em); }
 .work-caption p { margin: 0 0 0.5em; padding: 0.5em 0.8em; background: #000; color: #fff; line-height: 1.5; border-radius: 0.2em; }

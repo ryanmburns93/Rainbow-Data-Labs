@@ -23,7 +23,7 @@
 
 		<main>
 			<div class="case-wrap case-hero">
-				<h1>Forty studies on gut microbiome treatments, in language anyone can read</h1>
+				<h1>Gut microbiome research, in language anyone can read</h1>
 				<p>Gut Brain Biome is a free public research hub we designed, built and maintain. It turns dense papers on microbiome treatments into short, checked summaries that people can search and filter.</p>
 				<div class="case-links">
 					<a class="case-link" href="https://gutbrainbiome.com">Visit gutbrainbiome.com</a>
@@ -42,7 +42,7 @@
 							<ul class="studies" id="studies"></ul>
 							<noscript><p>This grid needs JavaScript. The full list is on <a href="https://gutbrainbiome.com/research/">the Research page</a>.</p></noscript>
 						</div>
-						<p class="case-note" style="margin-top:1em">Real data from the hub, as of November 4, 2026: 40 entries, including one trial entered twice because its groups had different treatments. One study can appear in several squares. The grid shows the six most-covered conditions and six of the most-covered treatments. A high count means more has been written, not that a treatment works. A zero means the hub has nothing yet, not that no research exists. This is not medical advice.</p>
+						<p class="case-note" style="margin-top:1em"><span id="grid-source">Real data from the hub.</span> The grid shows a selection of the treatments and conditions it covers. One study can appear in several squares, and a few papers have more than one entry. A high count means more has been written, not that a treatment works. A zero means the hub has nothing yet, not that no research exists. This is not medical advice.</p>
 					</div>
 
 					<div class="case-part">
@@ -107,6 +107,8 @@
 			var rows = [['fmt', 'Fecal transplant (FMT)'], ['probiotics', 'Probiotics'], ['mediterranean-diet', 'Mediterranean diet'], ['prebiotics', 'Prebiotics'], ['dietary-fiber', 'Dietary fiber'], ['whole-diet-interventions', 'Whole-diet changes']];
 			var cols = [['depression', 'Depression'], ['bipolar-disorder', 'Bipolar disorder'], ['rcdi', 'Recurrent C. diff'], ['ibs', 'IBS'], ['type-2-diabetes', 'Type 2 diabetes'], ['ulcerative-colitis', 'Ulcerative colitis']];
 			var findings = { benefit: 'Finding: benefit', mixed: 'Finding: mixed', 'no-effect': 'Finding: no effect', harm: 'Finding: harm' };
+			var LIVE = 'https://raw.githubusercontent.com/ryanmburns93/gut-microbiome-treatment-research-hub/main/_data/studies.csv';
+			var studies = [];
 			var grid = document.getElementById('grid'), list = document.getElementById('studies'), head = document.getElementById('studies-head');
 
 			function el(tag, text, cls) {
@@ -116,7 +118,7 @@
 				return e;
 			}
 			function match(t, c) {
-				return window.STUDIES.filter(function (s) { return s.treatments.indexOf(t) > -1 && s.conditions.indexOf(c) > -1; })
+				return studies.filter(function (s) { return s.treatments.indexOf(t) > -1 && s.conditions.indexOf(c) > -1; })
 					.sort(function (a, b) { return b.year - a.year; });
 			}
 			function show(button, row, col, found) {
@@ -136,6 +138,40 @@
 				});
 			}
 
+			// Reads CSV text, including quoted cells with commas and line breaks.
+			function parseCSV(text) {
+				var rows = [[]], cell = '', quoted = false;
+				for (var i = 0; i < text.length; i++) {
+					var ch = text[i];
+					if (quoted) {
+						if (ch !== '"') cell += ch;
+						else if (text[i + 1] === '"') { cell += '"'; i++; }
+						else quoted = false;
+					} else if (ch === '"') quoted = true;
+					else if (ch === ',') { rows[rows.length - 1].push(cell); cell = ''; }
+					else if (ch === '\n') { rows[rows.length - 1].push(cell); cell = ''; rows.push([]); }
+					else if (ch !== '\r') cell += ch;
+				}
+				if (cell || rows[rows.length - 1].length) rows[rows.length - 1].push(cell);
+				return rows.filter(function (row) { return row.length > 1; });
+			}
+			function ids(value) { return value.split(';').map(function (x) { return x.trim(); }).filter(Boolean); }
+			function fromCSV(text) {
+				var rows = parseCSV(text.replace(/^\uFEFF/, '')), names = rows.shift();
+				['title', 'authors', 'year', 'url', 'study_type', 'treatments', 'conditions', 'finding', 'conclusion', 'status'].forEach(function (n) {
+					if (names.indexOf(n) < 0) throw new Error('Missing column: ' + n);
+				});
+				var found = rows.map(function (row) {
+					var o = {};
+					names.forEach(function (n, i) { o[n] = row[i] || ''; });
+					o.type = o.study_type; o.treatments = ids(o.treatments); o.conditions = ids(o.conditions);
+					return o;
+				}).filter(function (o) { return o.status === 'published'; });
+				if (!found.length) throw new Error('No published studies');
+				return found;
+			}
+
+			function draw() {
 			var thead = el('thead'), tr = el('tr');
 			tr.appendChild(el('th', 'Treatment'));
 			cols.forEach(function (c) { var th = el('th'); th.scope = 'col'; th.appendChild(el('span', c[1])); tr.appendChild(th); });
@@ -160,7 +196,20 @@
 				body.appendChild(line);
 			});
 			grid.appendChild(body);
-			first.click();
+			if (first) first.click();
+			}
+
+			// Use the hub's current data. If it can't be read within four
+			// seconds, or its columns have changed, use the saved copy.
+			head.textContent = 'Loading the latest studies\u2026';
+			var source = document.getElementById('grid-source');
+			var stop = window.AbortController ? new AbortController() : null;
+			var timer = setTimeout(function () { if (stop) stop.abort(); }, 4000);
+			fetch(LIVE, stop ? { signal: stop.signal } : {})
+				.then(function (res) { if (!res.ok) throw new Error(res.status); return res.text(); })
+				.then(function (text) { studies = fromCSV(text); source.textContent = 'Live data from the hub, which grows as new papers are reviewed.'; })
+				.catch(function () { studies = window.STUDIES; source.textContent = 'Real data from the hub, from a copy saved on November 4, 2026.'; })
+				.then(function () { clearTimeout(timer); draw(); });
 		})();
 		</script>
 	</body>
