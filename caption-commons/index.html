@@ -1,0 +1,189 @@
+<!DOCTYPE HTML>
+<html lang="en">
+	<head>
+		<title>Caption Commons: AI drafts, people check | Rainbow Data Labs</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="How Rainbow Data Labs is designing the Caption Commons app, where volunteers check AI-drafted captions and accessible documents. Includes a demo to try." />
+		<meta property="og:title" content="Caption Commons: AI drafts, people check | Rainbow Data Labs" />
+		<meta property="og:description" content="How Rainbow Data Labs is designing the Caption Commons app, where volunteers check AI-drafted captions and accessible documents. Includes a demo to try." />
+		<meta property="og:type" content="article" />
+		<meta property="og:url" content="https://rainbowdatalabs.com/caption-commons/" />
+		<link rel="canonical" href="https://rainbowdatalabs.com/caption-commons/" />
+		<link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
+		<link rel="stylesheet" href="../assets/css/main.css" />
+		<link rel="stylesheet" href="../assets/css/work.css" />
+	</head>
+	<body class="case">
+
+		<nav class="case-wrap case-nav" aria-label="Main">
+			<a href="../">Rainbow Data Labs</a>
+			<span><a href="../#work">Work</a><a href="../#fourth">Contact</a></span>
+		</nav>
+
+		<main>
+			<div class="case-wrap case-hero">
+				<h1>AI drafts the captions. People make them right.</h1>
+				<p>Caption Commons is a new Colorado nonprofit that will offer free, human-checked captions and accessible documents to small theatres, schools, towns and community groups. Rainbow Data Labs is designing and building its app as donated work.</p>
+			</div>
+
+			<div class="case-sheet">
+				<div class="case-wrap">
+
+					<div class="case-part">
+						<h2>Try checking a caption</h2>
+						<p>The AI marks words it isn't sure of. Tap each one and choose what belongs. The theatre's cast list has a lighthouse keeper named Marisol.</p>
+						<div class="case-demo">
+							<ol class="cues" id="cues"></ol>
+							<div class="cue-status"><p id="cue-status" role="status"></p><button type="button" id="cue-reset">Start over</button></div>
+							<pre id="srt" hidden tabindex="0" aria-label="Finished caption file"></pre>
+							<noscript><p>This demo needs JavaScript.</p></noscript>
+						</div>
+						<p class="case-note" style="margin-top:1em">A concept demo with an invented scene, not the finished app. The limits here, 32 characters a line and 20 characters a second, are examples. Deaf advisors will set the real style guide.</p>
+					</div>
+
+					<div class="case-part">
+						<h2>The problem</h2>
+						<p>Automatic captions stumble on names, music, crowd noise and overlapping voices, which is most of a night at the theatre. Small groups rarely have the budget to fix them, so recordings go up with poor captions or none.</p>
+						<p>Public documents have the same gap. Agendas, minutes and budgets are often posted as files that a screen reader can't follow.</p>
+					</div>
+
+					<div class="case-part">
+						<h2>How a recording will move through the app</h2>
+						<ol class="case-steps">
+							<li><div><h3>Upload</h3><p>A partner group sends a recording, confirms it has the rights and performers' consent, and adds a cast and name list.</p></div></li>
+							<li><div><h3>Draft</h3><p>WhisperX, an open-source speech model, writes the first version with a time and a confidence score for every word.</p></div></li>
+							<li><div><h3>Check</h3><p>A trained volunteer watches the whole recording and fixes the captions, starting from the words the model doubted.</p></div></li>
+							<li><div><h3>Check again</h3><p>A second reviewer goes over the changes. A few errors are planted on purpose to measure how well checking works, then removed.</p></div></li>
+							<li><div><h3>Deliver</h3><p>The group approves the captions and gets standard files for YouTube, Vimeo or its own site.</p></div></li>
+						</ol>
+						<p style="margin-top:1.5em">Documents will use the same queue: AI drafts the headings, reading order and image descriptions, and volunteers correct them.</p>
+					</div>
+
+					<div class="case-part">
+						<h2>Volunteer hours that hold up</h2>
+						<p>Volunteers will get a signed monthly statement of their hours, so the count has to be fair and hard to fake. The plan is to credit time in 15-minute blocks. A block counts when the recording was open for most of it and the volunteer checked something.</p>
+						<ul class="blocks">
+							<li><strong>Counts</strong>Fixed three cues</li>
+							<li><strong>Counts</strong>Confirmed two speakers</li>
+							<li class="no"><strong>Doesn't count</strong>Open, but nothing checked</li>
+							<li><strong>Counts</strong>Marked a scene as checked</li>
+						</ul>
+						<p>That example hour earns 45 minutes. The server keeps the time, not the volunteer's browser, and corrections are added as new entries so the history stays intact.</p>
+					</div>
+
+					<div class="case-part">
+						<h2>Choices we made early</h2>
+						<div class="case-pair">
+							<div><h3>Collect very little</h3><p>A legal name and an email are enough for an hours statement. The app won't ask for health or benefits information.</p></div>
+							<div><h3>Let deaf people lead on quality</h3><p>The plan has deaf advisors set the caption style, audit samples and sign off on quality.</p></div>
+							<div><h3>Include people who can't hear the audio</h3><p>Spelling, punctuation, line breaks and document checks don't depend on sound, so deaf and hard-of-hearing volunteers can do them.</p></div>
+							<div><h3>Never promise compliance</h3><p>Document reports will say what machines checked, what people checked and what is still open. The partner decides what to post.</p></div>
+						</div>
+					</div>
+
+					<div class="case-part">
+						<h2>Where it stands</h2>
+						<p>Caption Commons was incorporated in December 2026. The app's design is done and development is starting. A pilot with a few partner groups is planned for July to October 2027, so it isn't taking recordings or volunteers yet.</p>
+						<p class="case-note">Ryan Burns owns Rainbow Data Labs and is also a founder and director of Caption Commons.</p>
+					</div>
+
+				</div>
+			</div>
+
+			<div class="case-end"><div class="case-wrap">
+				<h2>Want to talk about the pilot, or a review tool of your own?</h2>
+				<p><a class="case-link" href="../#fourth">Get in touch</a></p>
+			</div></div>
+		</main>
+
+		<div id="footer">
+			<div class="copyright">
+				<ul class="menu">
+					<li>&copy; Rainbow Data Labs LLC 2026. All rights reserved.</li><li>Fort Collins, CO</li>
+				</ul>
+			</div>
+		</div>
+
+		<script>
+		(function () {
+			// Invented scene. A cue is a start time, an end time and parts:
+			// plain text, or a word the AI flagged with the choices for it.
+			var cues = [
+				{ start: 72.0, end: 74.5, parts: [{ heard: '(no sound tag)', answer: '[thunder]', options: ['[thunder]', '[applause]', '[phone rings]'], hint: 'The model heard a noise here. The scene is a storm at sea.' }] },
+				{ start: 74.8, end: 77.6, parts: [{ heard: 'Mary sold', answer: 'Marisol', options: ['Mary sold', 'Marisol', 'Mario'], hint: 'Someone is being called. Check the cast list.' }, ', the lamp is out!'] },
+				{ start: 78.0, end: 81.2, parts: ['Then every ship on the ', { heard: 'see', answer: 'sea', options: ['see', 'sea', 'C'], hint: 'These sound the same. Which one fits?' }, '\nis sailing blind.'] },
+				{ start: 81.6, end: 84.4, parts: ['Hand me the ', { heard: 'matches', answer: 'matches', options: ['matches', 'latches', 'match is'], hint: 'Sometimes the model is unsure and still right.' }, '. Quickly!'] }
+			];
+			var list = document.getElementById('cues'), status = document.getElementById('cue-status'), srt = document.getElementById('srt');
+			var flags = [], open = null;
+			cues.forEach(function (c) { c.parts.forEach(function (p) { if (p.heard) flags.push(p); }); });
+
+			function el(tag, text, cls) {
+				var e = document.createElement(tag);
+				if (text) e.textContent = text;
+				if (cls) e.className = cls;
+				return e;
+			}
+			function pad(n, w) { return ('000' + n).slice(-w); }
+			function clock(t, long) {
+				var ms = Math.round(t * 1000), m = Math.floor(ms / 60000), s = Math.floor(ms / 1000) % 60;
+				return long ? '00:' + pad(m, 2) + ':' + pad(s, 2) + ',' + pad(ms % 1000, 3) : m + ':' + pad(s, 2) + '.' + Math.floor(ms % 1000 / 100);
+			}
+			function text(c) { return c.parts.map(function (p) { return p.heard ? (p.value || p.heard) : p; }).join(''); }
+
+			function draw(focus) {
+				var target;
+				list.textContent = '';
+				cues.forEach(function (c) {
+					var li = el('li'), box = el('div'), line = el('div', '', 'cue-text');
+					li.appendChild(el('span', clock(c.start) + ' to ' + clock(c.end), 'cue-time'));
+					c.parts.forEach(function (p) {
+						if (!p.heard) {
+							p.split('\n').forEach(function (bit, i) { if (i) line.appendChild(el('br')); line.appendChild(document.createTextNode(bit)); });
+							return;
+						}
+						var b = el('button', p.value || p.heard, 'cue-flag' + (p.value ? ' done' : ''));
+						b.type = 'button';
+						b.setAttribute('aria-expanded', open === p);
+						b.setAttribute('aria-label', (p.value || p.heard) + (p.value ? ', checked' : ', not sure, check this'));
+						b.addEventListener('click', function () { open = open === p ? null : p; p.miss = false; draw(p); });
+						if (focus === p) target = b;
+						line.appendChild(b);
+					});
+					box.appendChild(line);
+					c.parts.forEach(function (p) {
+						if (p !== open) return;
+						var o = el('div', '', 'cue-options');
+						o.appendChild(el('p', p.miss ? 'That doesn\u2019t fit here. ' + p.hint : p.hint));
+						p.options.forEach(function (word) {
+							var b = el('button', word);
+							b.type = 'button';
+							b.addEventListener('click', function () {
+								if (word === p.answer) { p.value = word; open = null; } else p.miss = true;
+								draw(p);
+							});
+							o.appendChild(b);
+						});
+						box.appendChild(o);
+					});
+					var t = text(c), longest = Math.max.apply(null, t.split('\n').map(function (l) { return l.length; }));
+					var rate = Math.round(t.replace('\n', ' ').length / (c.end - c.start)), over = longest > 32 || rate > 20;
+					box.appendChild(el('p', (over ? 'Over the limit: ' : 'Within limits: ') + longest + ' characters in the longest line, ' + rate + ' a second', 'cue-check' + (over ? ' over' : '')));
+					li.appendChild(box); list.appendChild(li);
+				});
+				var left = flags.filter(function (p) { return !p.value; }).length;
+				status.textContent = left ? left + ' of ' + flags.length + ' still to check' : 'All checked. Here is the caption file the theatre would get:';
+				srt.hidden = !!left;
+				srt.textContent = cues.map(function (c, i) { return (i + 1) + '\n' + clock(c.start, true) + ' --> ' + clock(c.end, true) + '\n' + text(c); }).join('\n\n');
+				if (target) target.focus({ preventScroll: true });
+			}
+			document.getElementById('cue-reset').addEventListener('click', function () {
+				flags.forEach(function (p) { p.value = p.miss = null; });
+				open = null; draw();
+			});
+			draw();
+		})();
+		</script>
+	</body>
+</html>
